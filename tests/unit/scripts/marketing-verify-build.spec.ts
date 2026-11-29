@@ -119,7 +119,7 @@ describe('verify-build assertBuildOutput — final page smoke gate (PROOF-03 / C
     // Telegram known-risk text (CLM-LIMIT-01)
     expect(REQUIRED_PAGE_MARKERS).toContain('live UAT pending / known risk');
     // Both CTA destinations (CTA-01 / CTA-02)
-    expect(REQUIRED_PAGE_MARKERS).toContain('https://github.com/seven-steven/web2chat');
+    expect(REQUIRED_PAGE_MARKERS).toContain('https://github.com/imliushiqi/web2chat');
     expect(REQUIRED_PAGE_MARKERS).toContain('#%E5%AE%89%E8%A3%85');
   });
 
@@ -163,14 +163,13 @@ describe('verify-build assertBuildOutput — final page smoke gate (PROOF-03 / C
   it('reports error when built output is missing CTA destinations', async () => {
     const { assertBuildOutput, REQUIRED_PAGE_MARKERS } = await loadVerifier();
     const withoutCta = REQUIRED_PAGE_MARKERS.filter(
-      (m: string) =>
-        m !== 'https://github.com/seven-steven/web2chat' && m !== '#%E5%AE%89%E8%A3%85',
+      (m: string) => m !== 'https://github.com/imliushiqi/web2chat' && m !== '#%E5%AE%89%E8%A3%85',
     );
     writeDistFixture(distDir, VALID_SHELL_HTML, withoutCta.join('\n'));
     const errors: string[] = [];
     assertBuildOutput(distDir, errors);
     expect(errors.length).toBeGreaterThan(0);
-    expect(errors.some((e) => e.includes('https://github.com/seven-steven/web2chat'))).toBe(true);
+    expect(errors.some((e) => e.includes('https://github.com/imliushiqi/web2chat'))).toBe(true);
     expect(errors.some((e) => e.includes('#%E5%AE%89%E8%A3%85'))).toBe(true);
   });
 

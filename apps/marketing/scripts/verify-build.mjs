@@ -58,7 +58,7 @@ export const REQUIRED_PAGE_MARKERS = [
   // Telegram known-risk text (CLM-LIMIT-01)
   'live UAT pending / known risk',
   // CTA destinations: source repo (CTA-01) + README install anchor (CTA-02)
-  'https://github.com/seven-steven/web2chat',
+  'https://github.com/imliushiqi/web2chat',
   '#%E5%AE%89%E8%A3%85',
   // Phase 16 / WR-02: zh_CN markers — close smoke-gate blind spot for Chinese-locale chunk regression.
   '抓取任意网页，一键投递到聊天。',

@@ -1,7 +1,7 @@
 name: Deploy Pages
 
 # 把 apps/marketing 宣传页发布到 GitHub Pages（项目子路径
-# https://seven-steven.github.io/web2chat/）。仅 push 到 main 触发，
+# https://liushiqi.github.io/web2chat/）。仅 push 到 main 触发，
 # 保留 workflow_dispatch 便于手动重发布。与 ci.yml（验证）/release.yml
 #（扩展 zip 发布）职责分离。
 on:

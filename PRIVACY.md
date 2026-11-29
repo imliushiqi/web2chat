@@ -102,4 +102,4 @@ If this privacy policy changes, updates will be reflected in this file. The full
 
 ## Contact
 
-If you have questions or concerns about this privacy policy, please open an issue on the [web2chat GitHub repository](https://github.com/seven-steven/web2chat).
+If you have questions or concerns about this privacy policy, please open an issue on the [web2chat GitHub repository](https://github.com/imliushiqi/web2chat).

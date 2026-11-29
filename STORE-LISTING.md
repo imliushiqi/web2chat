@@ -129,14 +129,14 @@ web2chat 让用户在主动操作时抓取当前网页的结构化信息，并�
 ### 隐私政策 URL
 
 ```text
-https://github.com/seven-steven/web2chat/blob/main/PRIVACY.md
+https://github.com/imliushiqi/web2chat/blob/main/PRIVACY.md
 ```
 
 ### 官网 / 支持链接
 
 ```text
-Homepage / Official URL: https://seven-steven.github.io/web2chat/
-Support URL: https://github.com/seven-steven/web2chat/issues
+Homepage / Official URL: https://liushiqi.github.io/web2chat/
+Support URL: https://github.com/imliushiqi/web2chat/issues
 ```
 
 ### 隐私做法标签

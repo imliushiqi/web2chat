@@ -102,4 +102,4 @@ web2chat 遵守 Chrome Web Store 用户数据政策，包括 Limited Use 要求�
 
 ## 联系方式
 
-如果您对本隐私政策有任何疑问或顾虑，请在 [web2chat GitHub 仓库](https://github.com/seven-steven/web2chat)提交 issue。
+如果您对本隐私政策有任何疑问或顾虑，请在 [web2chat GitHub 仓库](https://github.com/imliushiqi/web2chat)提交 issue。

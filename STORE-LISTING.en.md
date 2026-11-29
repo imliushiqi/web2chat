@@ -129,14 +129,14 @@ web2chat lets users capture structured information from the current web page and
 ### Privacy Policy URL
 
 ```text
-https://github.com/seven-steven/web2chat/blob/main/PRIVACY.md
+https://github.com/imliushiqi/web2chat/blob/main/PRIVACY.md
 ```
 
 ### Homepage / Support URLs
 
 ```text
-Homepage / Official URL: https://seven-steven.github.io/web2chat/
-Support URL: https://github.com/seven-steven/web2chat/issues
+Homepage / Official URL: https://liushiqi.github.io/web2chat/
+Support URL: https://github.com/imliushiqi/web2chat/issues
 ```
 
 ### Privacy Practices Labels

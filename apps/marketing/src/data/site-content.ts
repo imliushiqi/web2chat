@@ -3,7 +3,7 @@ import { t } from '../i18n/index';
 // --- Constants (truth anchors asserted by tests) -----------------------------
 
 /** Canonical GitHub repository root (D-12 primary CTA target). */
-export const REPO_URL = 'https://github.com/seven-steven/web2chat';
+export const REPO_URL = 'https://github.com/imliushiqi/web2chat';
 
 /** README installation section anchor (D-12 secondary CTA target). */
 export const INSTALL_URL = `${REPO_URL}#%E5%AE%89%E8%A3%85`;
