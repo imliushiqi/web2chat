@@ -4,6 +4,27 @@
   "description": "Chrome MV3 web-clipper extension that delivers structured page metadata + a user-defined prompt into a target IM / AI Agent web chat session.",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "homepage": "https://liushiqi.github.io/web2chat/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imliushiqi/web2chat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/imliushiqi/web2chat/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "web-clipper",
+    "ai-agent",
+    "grok-bot",
+    "openclaw",
+    "discord",
+    "slack",
+    "telegram",
+    "wxt",
+    "llm-wiki"
+  ],
   "packageManager": "pnpm@10.33.4",
   "engines": {
     "node": ">=20.19"

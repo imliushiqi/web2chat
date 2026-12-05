@@ -6,6 +6,7 @@
 - ✅ **v1.1 多渠道适配** — Phases 8-12 + inserted Phase 10.1 (shipped 2026-05-31)
 - ✅ **v1.2 添加 web 宣传页面** — Phases 13-16 (shipped 2026-06-17)
 - 📋 **v2.0 Prompt 模板变量引用** — Phases 17-20 (planned 2026-06-19)
+- 📋 **v2.1 Grok Bot 适配器** — Phases 21-22 (planned 2026-12-05)
 
 ## Phases
 
@@ -106,6 +107,37 @@ Archive: [milestones/v1.2-ROADMAP.md](milestones/v1.2-ROADMAP.md)
 4. 测试覆盖长 `{{content}}` 策略、平台截断预览与 dispatch 结果一致。
 5. 全量单元测试、i18n 覆盖、lint、构建与相关 E2E/fixture 测试通过。
 
+### 📋 v2.1 Grok Bot 适配器 (Phases 21-22)
+
+**Goal:** 沿用 Phase 8 的平台无关适配器架构，将 Grok Bot（xAI）接入为第五个投递目标：用户在任意网页点击 web2chat，即可把带来源的结构化页面上下文 + prompt 送进指定 Grok Bot 会话，让 Bot 对当前页面执行任务。
+
+**背景:** Grok Bot 是在独立电脑上执行真实任务的 AI Agent，与 OpenClaw 同属「AI Agent 会话」类目标（而非人类 IM）。web2chat 的设计初衷（llm-wiki：把网页沉淀为 Agent 知识库）与 Grok Bot 的工作方式直接对应。
+
+#### Phase 21: Grok Bot 会话定位与调研
+
+**Goal:** 确定 Grok Bot Web 会话的 URL 结构、登录态判定、输入框 DOM 与 SPA 导航行为，面为适配器实现锁定事实。
+
+**Requirements:** GB-01, GB-02, GB-03
+
+**Success Criteria:**
+1. 记录 Grok Bot 会话 URL 格式与 `match(url)` 规则；若与飞书同样存在「所有会话共享 URL」问题，则明确降级方案（如 Bot 选择器）或记录 drop 决策。
+2. 记录 logged-out 路径模式与 redirect 回跳行为。
+3. 识别输入组件类型（contenteditable / textarea / 富文本），确定 compose 与 send 策略，评估是否需要 MAIN world injector。
+4. 明确 ToS / 自动化风险口径，并写入 Platform Notes。
+
+#### Phase 22: Grok Bot 适配器实现与 E2E
+
+**Goal:** 按 registry 约定新增 `defineAdapter({ id: 'grok-bot' })` + `entrypoints/grok-bot.content.ts`，接入现有 dispatch 主链路，不改动抓取 / 净化 / 模板渲染逻辑。
+
+**Requirements:** GB-04, GB-05, QLT-04
+
+**Success Criteria:**
+1. `shared/adapters/registry.ts` 新增 grok-bot 条目；`entrypoints/grok-bot.content.ts` 实现 IMAdapter 契约；popup 图标、Confirm 启用、SW 路由自动生效。
+2. `scripts/shipped-platforms.json` 与 `wxt.config.ts` host_permissions 同步更新；`verify:manifest` / `verify:claims` 通过。
+3. 飞书式 URL 歧义若成立，则实现 Bot 选择器（复用 OpenClaw 动态权限模式）。
+4. 适配器单测 + Playwright E2E 覆盖成功 / 未登录 / 输入框缺失 / 超时四类路径。
+5. README 中英、宣传页 locale、CHANGELOG 同步：平台列表由 Roadmap 移至已支持。
+
 ## Progress
 
 | Phase | Milestone | Plans Complete | Status | Completed |
@@ -131,6 +163,8 @@ Archive: [milestones/v1.2-ROADMAP.md](milestones/v1.2-ROADMAP.md)
 | 18. Dispatch 接线与模型 A | v2.0 | 0/? | Planned | — |
 | 19. Popup 平台级预览与变量 UX | v2.0 | 0/? | Planned | — |
 | 20. 模板变量硬化与 E2E 回归 | v2.0 | 0/? | Planned | — |
+| 21. Grok Bot 会话定位与调研 | v2.1 | 0/? | Planned | — |
+| 22. Grok Bot 适配器实现与 E2E | v2.1 | 0/? | Planned | — |
 
 ---
 
@@ -139,3 +173,4 @@ _v1.0 archived: 2026-05-09_
 _v1.1 archived: 2026-05-31_
 _v1.2 archived: 2026-06-17_
 _v2.0 planned: 2026-06-19_
+_v2.1 planned: 2026-12-05_

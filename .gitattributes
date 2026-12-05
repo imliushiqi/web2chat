@@ -1,0 +1,10 @@
+# Hide AI-agent workflow scaffolding and planning artifacts from GitHub language
+# statistics and diffs. These directories are process artifacts, not product code:
+#   .claude/   — agent definitions + slash commands (GSD workflow)
+#   .agents/   — agent skill packs
+#   .planning/ — phase plans, research notes, retrospectives
+.claude/**          linguist-generated
+.agents/**          linguist-generated
+.planning/**         linguist-generated
+# Lockfiles are machine-generated too.
+pnpm-lock.yaml      linguist-generated

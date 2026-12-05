@@ -3,6 +3,8 @@ English | [简体中文](./README.md)
 # web2chat
 
 > One-click clip and send structured web page info + custom prompt to IM / AI Agent chat sessions. Chrome MV3 extension.
+>
+> [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-v1.2-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/web2chat/kglpjocckfgpephljffgkamnfpnmkdnc)
 
 ## Introduction
 
@@ -13,14 +15,29 @@ web2chat is a Chrome extension that helps users quickly deliver structured web p
 - Click the toolbar icon to automatically capture current page metadata (title / url / description / content)
 - Content is sanitized by DOMPurify and converted to Markdown
 - Combine with a custom prompt and deliver to the target chat session in one click
+- Adapter architecture: adding an IM / AI Agent platform takes one `defineAdapter()` entry + one content script; the popup and background dispatch pipeline pick it up automatically
 
-**Supported platforms:** OpenClaw Web UI, Discord
+**Supported platforms:** OpenClaw Web UI, Discord, Slack, Telegram
+
+**Roadmap:** Grok Bot (xAI) adapter
 
 **Privacy:** All data is stored locally in `chrome.storage.local` only. Nothing is uploaded to any server. See [Privacy](#privacy) section.
 
 ## Design Intent
 
 web2chat was originally designed for the [llm-wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern — conveniently sending web page information through common IM tools (Discord, Google Chat, LINE, Microsoft Teams, Nextcloud Talk, Signal, Slack, Telegram, WhatsApp, Zalo, QQ, WeCom) to AI Agent platforms like openclaw and hermes-agent that host llm-wiki knowledge bases. During implementation, the project evolved into a general-purpose web-to-chat delivery tool.
+
+### Next: a Grok Bot adapter
+
+[Grok Bot](https://grok.com/builders) is an AI agent that runs on its own computer and does real work. What it needs is exactly what web2chat already does well: turning the current page into clean, source-attributed, instruction-bearing context and sending it into the agent's session in one click.
+
+web2chat's adapter layer (`shared/adapters/registry.ts` + `entrypoints/<platform>.content.ts`) is platform-agnostic. Each platform declares only a URL matcher, a logged-out check, and a message-composition strategy; capture, sanitization, Markdown conversion, dispatch timeouts, and error classification are all shared. Supporting Grok Bot means adding one more adapter on that existing path, and using web2chat's prompt templates (v2.0) for the "make the Bot do something with this page" workflow.
+
+### Why not just copy-paste
+
+- **Source is preserved**: title / url / description / body travel together, so the agent can cite where things came from
+- **Editable preview**: trim the body or rewrite the prompt before sending, instead of feeding noise to the agent
+- **Your instruction rides along**: prompts are bound to target sessions, so recurring workflows are one click
 
 ## Installation
 
@@ -87,12 +104,27 @@ Related store assets and references: [Chrome Web Store materials index](./doc/ch
 - URL format: `https://discord.com/channels/<server>/<channel>`
 - Requires being logged into Discord in the same browser profile
 
+### Slack
+
+- URL format: `https://app.slack.com/client/<workspace>/<channel>`
+- Requires being logged into Slack in the same browser profile
+- When logged out, the extension redirects to the sign-in page and resumes the dispatch afterwards
+
+### Telegram
+
+- URL format: `https://web.telegram.org/a/<account>#<chat>`
+- Requires being logged into Telegram Web in the same browser profile
+- Status: automated tests pass; a real logged-in manual verification is still pending
+
+### Discord / Slack / Telegram
+
 **ToS Risk Notice:** web2chat uses DOM injection to send messages to Discord. This constitutes automation and may violate the [Discord Terms of Service](https://discord.com/terms). By using this feature, you acknowledge and accept any associated account risks (including but not limited to temporary restrictions or bans). The developer assumes no responsibility for Discord account issues caused by use of this extension.
 
 ## Limitations
 
 - Chrome / Chromium browsers only (Firefox / Safari planned)
-- OpenClaw and Discord platforms only (Telegram / Slack etc. planned)
+- OpenClaw / Discord / Slack / Telegram are supported; a Grok Bot adapter is on the roadmap
+- Feishu / Lark was evaluated and dropped: every conversation shares one URL, so a specific chat cannot be targeted by URL
 - Long content truncated to 2000 characters per message (multi-message splitting planned)
 - No failure retry queue (planned)
 - Discord dispatch uses DOM injection with ToS risk (see Platform Notes above)
